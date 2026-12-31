@@ -1,16 +1,18 @@
 from fastapi import FastAPI, HTTPException
 from database import get_connection
-from repositories.order_repository import get_order_by_id
+from repositories.order_repository import get_order_by_id, get_order_items
 from pydantic import BaseModel
 from services.order_service import create_order
 from repositories.product_repository import get_all_products
 
 app = FastAPI()
 
+
 @app.get("/orders/{order_id}")
 def read_order(order_id: int):
     with get_connection() as conn:
         order = get_order_by_id(conn, order_id)
+        items = get_order_items(conn, order_id)
 
     if order is None:
         raise HTTPException(status_code=404, detail="Order not found")
@@ -21,6 +23,7 @@ def read_order(order_id: int):
         "order_date": order[2],
         "status": order[3],
         "total_price": order[4],
+        "items": items,
     }
 
 class OrderItemIn(BaseModel):
