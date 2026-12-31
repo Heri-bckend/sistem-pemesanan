@@ -16,3 +16,8 @@ def get_product_by_id (conn, product_id):
         )
         
         return cur.fetchone()
+
+def get_all_products(conn):
+    with conn.cursor() as cur:
+        cur.execute("SELECT id, name, base_price FROM product WHERE is_active = true ORDER BY id")
+        return cur.fetchall()

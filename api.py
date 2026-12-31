@@ -3,6 +3,7 @@ from database import get_connection
 from repositories.order_repository import get_order_by_id
 from pydantic import BaseModel
 from services.order_service import create_order
+from repositories.product_repository import get_all_products
 
 app = FastAPI()
 
@@ -39,3 +40,13 @@ def create_new_order(order: OrderIn):
     except (ValueError, TypeError) as error:
         raise HTTPException(status_code=400, detail=str(error))
     return {"order_id": order_id}
+
+@app.get("/products")
+def read_products():
+    with get_connection() as conn:
+        rows = get_all_products(conn)
+
+    products = []
+    for row in rows:
+        products.append({"id": row[0], "name": row[1], "base_price": row[2]})
+    return products
