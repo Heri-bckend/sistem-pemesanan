@@ -44,9 +44,4 @@ def create_new_order(order: OrderIn):
 @app.get("/products")
 def read_products():
     with get_connection() as conn:
-        rows = get_all_products(conn)
-
-    products = []
-    for row in rows:
-        products.append({"id": row[0], "name": row[1], "base_price": row[2]})
-    return products
+        return get_all_products(conn)
