@@ -41,3 +41,12 @@ def get_order_items(conn, order_id):
             (order_id,),
         )
         return cur.fetchall()
+
+
+def update_order_status(conn, order_id, status):
+    with conn.cursor() as cur:
+        cur.execute(
+            "UPDATE orders SET status = %s WHERE id = %s RETURNING id",
+            (status, order_id),
+        )
+        return cur.fetchone()

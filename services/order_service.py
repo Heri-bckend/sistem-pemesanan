@@ -1,7 +1,7 @@
 # [SERVICE LAYER]
 # [SERVICE] Mengelola proses perhitungan pesanan
 from repositories.product_repository import get_product_by_id
-from repositories.order_repository import save_order, save_order_item
+from repositories.order_repository import save_order, save_order_item, update_order_status
 from decimal import Decimal
 
 # [CALCULATION] Menghitung subtotal pesanan
@@ -93,3 +93,13 @@ def create_order(conn, customer_id, items, status="pending"):
         )
 
     return order_id
+
+ALLOWED_STATUSES = ("pending", "diproses", "selesai", "dibatalkan")
+
+
+def change_order_status(conn, order_id, status):
+    if status not in ALLOWED_STATUSES:
+        raise ValueError("Invalid status")
+
+    if update_order_status(conn, order_id, status) is None:
+        raise LookupError("Order not found")
