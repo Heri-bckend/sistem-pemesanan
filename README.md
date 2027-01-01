@@ -7,25 +7,10 @@ Proyek latihan backend.
 Python, FastAPI, PostgreSQL, psycopg
 
 ## Fitur
+- GET /products : daftar produk aktif
 - POST /orders : membuat pesanan
-- GET /orders/{order_id} : melihat pesanan
-- Validasi input dan penanganan error
-- Harga diambil dari database
-
-## Cara menjalankan
-1. Siapkan database PostgreSQL bernama highbury beserta tabelnya
-2. Buat file .env berisi DB_PASSWORD
-# Sistem Pemesanan
-
-API sederhana untuk menyimpan dan melihat pesanan.
-Proyek latihan backend.
-
-## Teknologi
-Python, FastAPI, PostgreSQL, psycopg
-
-## Fitur
-- POST /orders : membuat pesanan
-- GET /orders/{order_id} : melihat pesanan
+- GET /orders/{order_id} : rincian pesanan beserta barangnya
+- PATCH /orders/{order_id}/status : mengubah status pesanan
 - Validasi input dan penanganan error
 - Harga diambil dari database
 
