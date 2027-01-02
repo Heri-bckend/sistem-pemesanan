@@ -50,3 +50,11 @@ def update_order_status(conn, order_id, status):
             (status, order_id),
         )
         return cur.fetchone()
+
+
+def get_all_orders(conn):
+    with conn.cursor(row_factory=dict_row) as cur:
+        cur.execute(
+            "SELECT id, customer_id, status, total_price FROM orders ORDER BY id"
+        )
+        return cur.fetchall()

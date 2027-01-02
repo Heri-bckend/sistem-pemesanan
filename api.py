@@ -4,7 +4,7 @@ from repositories.order_repository import get_order_by_id, get_order_items
 from pydantic import BaseModel
 from services.order_service import create_order, change_order_status
 from repositories.product_repository import get_all_products
-
+from repositories.order_repository import get_order_by_id, get_order_items, get_all_orders
 app = FastAPI()
 
 
@@ -63,3 +63,8 @@ def update_status(order_id: int, body: StatusIn):
     except LookupError as error:
         raise HTTPException(status_code=404, detail=str(error))
     return {"order_id": order_id, "status": body.status}
+
+@app.get("/orders")
+def read_all_orders():
+    with get_connection() as conn:
+        return get_all_orders(conn)
