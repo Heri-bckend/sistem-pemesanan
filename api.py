@@ -1,10 +1,11 @@
 from fastapi import FastAPI, HTTPException
 from database import get_connection
-from repositories.order_repository import get_order_by_id, get_order_items
 from pydantic import BaseModel
 from services.order_service import create_order, change_order_status
 from repositories.product_repository import get_all_products
 from repositories.order_repository import get_order_by_id, get_order_items, get_all_orders
+from services.product_service import create_product
+from decimal import Decimal
 app = FastAPI()
 
 
@@ -52,7 +53,6 @@ def read_products():
 class StatusIn(BaseModel):
     status: str
 
-
 @app.patch("/orders/{order_id}/status")
 def update_status(order_id: int, body: StatusIn):
     try:
@@ -68,3 +68,22 @@ def update_status(order_id: int, body: StatusIn):
 def read_all_orders():
     with get_connection() as conn:
         return get_all_orders(conn)
+
+class ProductIn(BaseModel):
+    name: str
+    base_price: Decimal
+    description: str = ""
+    image_url: str = ""
+
+
+@app.post("/products", status_code=201)
+def create_new_product(product: ProductIn):
+    try:
+        with get_connection() as conn:
+            product_id = create_product(
+                conn, product.name, product.base_price,
+                product.description, product.image_url,
+            )
+    except ValueError as error:
+        raise HTTPException(status_code=400, detail=str(error))
+    return {"product_id": product_id}
