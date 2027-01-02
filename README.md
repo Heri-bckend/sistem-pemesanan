@@ -13,6 +13,7 @@ Python, FastAPI, PostgreSQL, psycopg
 - PATCH /orders/{order_id}/status : mengubah status pesanan
 - Validasi input dan penanganan error
 - Harga diambil dari database
+- GET /orders : melihat daftar pesanan
 
 ## Cara menjalankan
 1. Buat database PostgreSQL bernama highbury, lalu jalankan: psql -U postgres -d highbury -f schema.sql
